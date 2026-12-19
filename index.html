@@ -94,7 +94,7 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rspca-green opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rspca-green"></span>
         </span>
-        <span><strong>URGENT APPEAL:</strong> Xavier the feral rescue cat urgently needs a quiet forever home in the Gosford / Central Coast area.</span>
+        <span><strong>URGENT APPEAL:</strong> 3 very questionable rescues (Xavier, Bear &amp; Alana) urgently need forever homes in the Gosford / Central Coast area.</span>
     </div>
 
     <!-- Main Navigation Bar -->
@@ -155,19 +155,19 @@
                     Official-Looking Rehoming Portal • Central Coast Branch
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-6 leading-tight">
-                    Give Xavier a Second Chance — <span class="text-rspca-green underline decoration-wavy decoration-rspca-green/60 underline-offset-8">Approach Slowly With Cold Beer</span>
+                    Every Mate &amp; Weird Dog Deserves a <span class="text-rspca-green underline decoration-wavy decoration-rspca-green/60 underline-offset-8">Loving Home</span>
                 </h1>
                 <p class="text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
-                    Help us find a quiet, understanding home for Xavier—our most urgent scared & abused feral rescue cat who tries to fight a lot, sports a permanent munted look, and desperately needs beer.
+                    Help us rehome Xavier (our feral rescue cat), Bear (an aggressively weird-looking fat dog wanted by sketch artists), and Alana (currently losing a fight with a concrete cougar statue).
                 </p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a href="#adopt-section" class="w-full sm:w-auto px-8 py-4 rounded-full bg-rspca-green hover:bg-rspca-darkGreen text-white font-extrabold text-base shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
-                        <i data-lucide="cat" class="w-5 h-5"></i>
-                        Meet Xavier
+                        <i data-lucide="paw-print" class="w-5 h-5"></i>
+                        Meet the Rescues (3)
                     </a>
-                    <button onclick="openModal('xavier')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur text-white border border-white/30 font-bold text-base transition-all flex items-center justify-center gap-2">
-                        <i data-lucide="beer" class="w-5 h-5"></i>
-                        Adopt Xavier Now
+                    <button onclick="openModal('bear')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur text-white border border-white/30 font-bold text-base transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        Adopt Bear (If You Dare)
                     </button>
                 </div>
             </div>
@@ -189,9 +189,9 @@
             <div>
                 <h2 class="text-3xl font-black text-rspca-darkBlue tracking-tight flex items-center gap-2">
                     Urgently Seeking a Forever Home
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rspca-lightBlue text-rspca-blue text-sm font-extrabold">1</span>
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rspca-lightBlue text-rspca-blue text-sm font-extrabold">3</span>
                 </h2>
-                <p class="text-slate-600 mt-1">Only one very special rescue currently awaiting adoption. Approach with extreme caution and a cold stubby.</p>
+                <p class="text-slate-600 mt-1">Three very special rescues currently awaiting adoption. Bring cold beer, a forklift, or iced coffee depending on who you pick.</p>
             </div>
             <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
                 <i data-lucide="map-pin" class="w-4 h-4 text-rspca-blue"></i>
@@ -202,21 +202,27 @@
         <!-- Interactive Filter Bar -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8" id="filter-container">
             <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-rspca-blue text-white shadow-md">
-                All Rescues (1)
+                All Rescues (3)
             </button>
             <button data-filter="cats" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
                 Cats (1)
+            </button>
+            <button data-filter="dogs" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
+                Dogs (1)
+            </button>
+            <button data-filter="humans" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
+                Mates / Humans (1)
             </button>
             <button data-filter="urgent" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
                 Urgent
             </button>
             <button data-filter="high-maintenance" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
-                High Maintenance / Beer Required
+                High Maintenance
             </button>
         </div>
 
-        <!-- Adoption Card Container (Single Centered Card for Xavier) -->
-        <div class="max-w-2xl mx-auto" id="rescue-grid">
+        <!-- Adoption Card Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="rescue-grid">
             
             <!-- FEATURED PROFILE: Xavier (download.jpg) -->
             <article class="rescue-card card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg flex flex-col" data-tags="all cats urgent high-maintenance">
@@ -308,29 +314,219 @@
                 </div>
             </article>
 
+            <!-- FEATURED PROFILE: Bear (bear-1.jpg, bear-2.jpg, bear-sketch.png) -->
+            <article class="rescue-card card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg flex flex-col" data-tags="all dogs urgent high-maintenance">
+                <!-- Image Carousel Wrapper -->
+                <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-200 group">
+                    <img id="bear-carousel-img" src="bear-1.jpg" alt="Bear - Weird Looking Absolute Unit Dog" class="profile-img w-full h-full object-cover object-center transition-all duration-300" onerror="this.src='https://placehold.co/800x600/0066b3/ffffff?text=Bear+(Weird+Dog)'">
+
+                    <!-- Carousel Arrows -->
+                    <button type="button" onclick="stepBearImage(-1)" aria-label="Previous Bear photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition-all backdrop-blur-sm shadow-lg">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button type="button" onclick="stepBearImage(1)" aria-label="Next Bear photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition-all backdrop-blur-sm shadow-lg">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Top Status Badges -->
+                    <div class="absolute top-4 left-4 right-4 flex justify-between items-start gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shadow-lg flex items-center gap-1 animate-pulse-slow">
+                                <i data-lucide="flame" class="w-3.5 h-3.5"></i> Urgent Rehome
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-extrabold shadow-lg flex items-center gap-1">
+                                <i data-lucide="scale" class="w-3.5 h-3.5"></i> Heavy Unit
+                            </span>
+                            <span id="bear-photo-label" class="px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-extrabold shadow-lg backdrop-blur-sm">
+                                1 / 3 • Actual Photo
+                            </span>
+                        </div>
+                        <button onclick="toggleLike(this)" class="w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-400 hover:text-red-500 shadow-md flex items-center justify-center transition-all transform active:scale-90 shrink-0" aria-label="Save Bear">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Carousel Dots + Bottom Overlay Gradient -->
+                    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black/65 to-transparent flex items-end justify-between p-5">
+                        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+                            <span class="bg-rspca-green px-2.5 py-1 rounded-md">ID #CC-2026-03</span>
+                            <span class="bg-black/40 backdrop-blur px-2.5 py-1 rounded-md flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3"></i> Central Coast
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="setBearImage(0)" class="bear-dot w-2.5 h-2.5 rounded-full bg-white transition-all" aria-label="Bear photo 1"></button>
+                            <button type="button" onclick="setBearImage(1)" class="bear-dot w-2.5 h-2.5 rounded-full bg-white/45 transition-all" aria-label="Bear photo 2"></button>
+                            <button type="button" onclick="setBearImage(2)" class="bear-dot w-2.5 h-2.5 rounded-full bg-white/45 transition-all" aria-label="Bear police sketch"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-4 mb-3">
+                        <div>
+                            <h3 class="text-3xl font-black text-rspca-darkBlue">Bear</h3>
+                            <p class="text-sm font-bold text-rspca-blue mt-0.5">Weird-Looking Absolute Unit / Certified Couch Goblin</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-3 py-1 rounded-xl bg-rspca-lightBlue text-rspca-darkBlue text-xs font-bold">
+                                Age: Looks 84
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Trait Pills -->
+                    <div class="flex flex-wrap gap-2 my-4">
+                        <span class="px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Weird Looking as Hell
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="scale" class="w-3.5 h-3.5"></i> Proper Fat Unit
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="brain" class="w-3.5 h-3.5"></i> 0.5 Brain Cells
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="smile" class="w-3.5 h-3.5"></i> Wonky Bottom Teeth
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="utensils" class="w-3.5 h-3.5"></i> Built Like a Barrel
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="file-warning" class="w-3.5 h-3.5"></i> Has a Police Sketch
+                        </span>
+                    </div>
+
+                    <!-- Bio -->
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                        Honestly don't even know what breed this fat bastard is—he's built like a black bin bag stuffed with bricks and looks weird as hell. Between the crusty grey grandpa beard, tiny crooked underbite teeth, and bulging eyes staring into two separate postcodes at once, he looks permanently guilty of eating the entire pantry. So unhinged we even had to include his composite police sketch (slide 3). Needs a reinforced couch and a strict diet immediately.
+                    </p>
+
+                    <!-- Action Footer -->
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <div class="text-xs text-slate-500">
+                            <span class="block font-bold text-slate-700">Adoption Fee</span>
+                            1x Forklift &amp; Diet Kibble
+                        </div>
+                        <button onclick="openModal('bear')" class="px-7 py-3.5 rounded-full bg-rspca-blue hover:bg-rspca-darkBlue text-white font-bold text-sm shadow-md hover:shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                            <i data-lucide="paw-print" class="w-4 h-4"></i>
+                            Adopt Bear
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- FEATURED PROFILE: Alana (alana.jpg) -->
+            <article class="rescue-card card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg flex flex-col" data-tags="all humans urgent">
+                <!-- Image Wrapper -->
+                <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-200">
+                    <img src="alana.jpg" alt="Alana - Dramatic Statue-Frightened Rescue" class="profile-img w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/800x600/0066b3/ffffff?text=Alana'">
+
+                    <!-- Top Status Badges -->
+                    <div class="absolute top-4 left-4 right-4 flex justify-between items-start gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shadow-lg flex items-center gap-1 animate-pulse-slow">
+                                <i data-lucide="flame" class="w-3.5 h-3.5"></i> Urgent Rehome
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold shadow-lg flex items-center gap-1">
+                                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> No Fake Cougars
+                            </span>
+                        </div>
+                        <button onclick="toggleLike(this)" class="w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-400 hover:text-red-500 shadow-md flex items-center justify-center transition-all transform active:scale-90 shrink-0" aria-label="Save Alana">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Bottom Overlay Gradient -->
+                    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black/60 to-transparent flex items-end p-5">
+                        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+                            <span class="bg-rspca-green px-2.5 py-1 rounded-md">ID #CC-2026-04</span>
+                            <span class="bg-black/40 backdrop-blur px-2.5 py-1 rounded-md flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3"></i> Gosford / Central Coast
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-4 mb-3">
+                        <div>
+                            <h3 class="text-3xl font-black text-rspca-darkBlue">Alana</h3>
+                            <p class="text-sm font-bold text-rspca-blue mt-0.5">Statue-Frightened Rescue / Certified Cheeky Legend</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-3 py-1 rounded-xl bg-rspca-lightBlue text-rspca-darkBlue text-xs font-bold">
+                                Age: Unconfirmed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Trait Pills -->
+                    <div class="flex flex-wrap gap-2 my-4">
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="coffee" class="w-3.5 h-3.5"></i> Needs Iced Coffee
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i> Slightly Munted Pose
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Fears Concrete Cats
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> Giant Blue Tote
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-yellow-50 text-yellow-700 border border-yellow-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Chaotic Energy
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="heart" class="w-3.5 h-3.5"></i> Good Heart
+                        </span>
+                    </div>
+
+                    <!-- Bio -->
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                        Caught in a slightly munted mid-scream pose losing a staring contest with a literal concrete mountain lion statue. She brings big chaotic energy, a suspiciously huge bright blue emotional-support bag, and a good heart—just keep her away from fake wildlife statues and bribe her with snacks.
+                    </p>
+
+                    <!-- Action Footer -->
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <div class="text-xs text-slate-500">
+                            <span class="block font-bold text-slate-700">Adoption Fee</span>
+                            1x Iced Coffee &amp; Snacks
+                        </div>
+                        <button onclick="openModal('alana')" class="px-7 py-3.5 rounded-full bg-rspca-blue hover:bg-rspca-darkBlue text-white font-bold text-sm shadow-md hover:shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                            <i data-lucide="paw-print" class="w-4 h-4"></i>
+                            Adopt Alana
+                        </button>
+                    </div>
+                </div>
+            </article>
+
         </div>
 
         <!-- How Adoption Works Banner -->
         <section class="mt-16 bg-rspca-lightBlue rounded-3xl p-8 sm:p-12 border border-blue-100">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-2xl sm:text-3xl font-black text-rspca-darkBlue">How Rehoming Xavier Works</h2>
-                <p class="text-slate-600 mt-2">Our strict 3-step vetting process ensures Xavier ends up somewhere safe, quiet, and stocked with beer.</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-rspca-darkBlue">How Our Rehoming Works</h2>
+                <p class="text-slate-600 mt-2">Our strict 3-step vetting process ensures every rescue—cat, weird fat dog, or statue-frightened legend—ends up somewhere safe.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="bg-white p-6 rounded-2xl shadow-sm text-center">
                     <div class="w-12 h-12 rounded-full bg-rspca-blue text-white flex items-center justify-center mx-auto mb-4 font-black text-lg">1</div>
                     <h3 class="font-bold text-rspca-darkBlue mb-2">Stock the Fridge</h3>
-                    <p class="text-sm text-slate-600">Make sure you have plenty of cold beer ready before even thinking about applying.</p>
+                    <p class="text-sm text-slate-600">Cold beer for Xavier, diet kibble (and locks on the pantry) for Bear, and iced coffee for Alana.</p>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow-sm text-center">
                     <div class="w-12 h-12 rounded-full bg-rspca-green text-white flex items-center justify-center mx-auto mb-4 font-black text-lg">2</div>
-                    <h3 class="font-bold text-rspca-darkBlue mb-2">Buy a Good Vacuum</h3>
-                    <p class="text-sm text-slate-600">Confirm you own a heavy-duty vacuum to cope with Xavier's relentless high shedding.</p>
+                    <h3 class="font-bold text-rspca-darkBlue mb-2">Prep the House</h3>
+                    <p class="text-sm text-slate-600">Bring a heavy-duty vacuum for Xavier, reinforce the couch for Bear, and remove all concrete cat statues for Alana.</p>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow-sm text-center">
                     <div class="w-12 h-12 rounded-full bg-rspca-darkBlue text-white flex items-center justify-center mx-auto mb-4 font-black text-lg">3</div>
-                    <h3 class="font-bold text-rspca-darkBlue mb-2">Avoid Eye Contact</h3>
-                    <p class="text-sm text-slate-600">Slide the beer across the floor slowly and back away. No sudden movements!</p>
+                    <h3 class="font-bold text-rspca-darkBlue mb-2">Approach With Caution</h3>
+                    <p class="text-sm text-slate-600">No sudden movements, no eye contact, and definitely don't tell Bear where the snacks live.</p>
                 </div>
             </div>
         </section>
@@ -379,17 +575,17 @@
                     
                     <label class="flex items-start gap-3 cursor-pointer">
                         <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-rspca-green focus:ring-rspca-green border-slate-300">
-                        <span class="text-sm text-slate-700 font-medium">I have beer stocked in the fridge</span>
+                        <span id="check-1" class="text-sm text-slate-700 font-medium">I have beer stocked in the fridge</span>
                     </label>
                     
                     <label class="flex items-start gap-3 cursor-pointer">
                         <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-rspca-green focus:ring-rspca-green border-slate-300">
-                        <span class="text-sm text-slate-700 font-medium">I own a heavy-duty vacuum for high shedding</span>
+                        <span id="check-2" class="text-sm text-slate-700 font-medium">I own a heavy-duty vacuum for high shedding</span>
                     </label>
                     
                     <label class="flex items-start gap-3 cursor-pointer">
                         <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-rspca-green focus:ring-rspca-green border-slate-300">
-                        <span class="text-sm text-slate-700 font-medium">I promise not to make sudden movements</span>
+                        <span id="check-3" class="text-sm text-slate-700 font-medium">I promise not to make sudden movements</span>
                     </label>
                 </div>
 
@@ -408,7 +604,7 @@
                 <p class="text-slate-600 mb-6" id="success-message">
                     Xavier's tentative adoption is confirmed pending a cold beer bribe! Leave a stubby on your front porch, avoid eye contact, and do NOT make sudden movements when he arrives.
                 </p>
-                <div class="bg-rspca-lightBlue text-rspca-darkBlue text-xs font-bold px-4 py-3 rounded-xl mb-6">
+                <div id="confirmation-ref" class="bg-rspca-lightBlue text-rspca-darkBlue text-xs font-bold px-4 py-3 rounded-xl mb-6">
                     Confirmation Ref: #XAVIER-BEER-BRIBE-2026
                 </div>
                 <button onclick="closeModal()" class="px-8 py-3 rounded-full bg-rspca-blue hover:bg-rspca-darkBlue text-white font-bold text-sm transition-colors">
@@ -461,13 +657,84 @@
         // Initialize Lucide icons
         lucide.createIcons();
 
-        // Rescue Metadata for Modal (Only Xavier)
+        // Bear Image Carousel Logic
+        const bearImages = [
+            { src: 'bear-1.jpg', label: '1 / 3 • Actual Photo', alt: 'Bear staring guiltily with tiny crooked teeth' },
+            { src: 'bear-2.jpg', label: '2 / 3 • Side-Eye Mugshot', alt: 'Bear looking weird as hell giving side-eye' },
+            { src: 'bear-sketch.png', label: '3 / 3 • Police Sketch', alt: 'Composite police sketch of Bear' }
+        ];
+        let bearImageIndex = 0;
+
+        function setBearImage(index) {
+            bearImageIndex = (index + bearImages.length) % bearImages.length;
+            const img = document.getElementById('bear-carousel-img');
+            const label = document.getElementById('bear-photo-label');
+            const item = bearImages[bearImageIndex];
+            img.src = item.src;
+            img.alt = item.alt;
+            label.textContent = item.label;
+
+            // Show sketch nicely without cropping ears
+            if (bearImageIndex === 2) {
+                img.classList.remove('object-cover');
+                img.classList.add('object-contain', 'bg-white', 'p-2');
+            } else {
+                img.classList.remove('object-contain', 'bg-white', 'p-2');
+                img.classList.add('object-cover');
+            }
+
+            document.querySelectorAll('.bear-dot').forEach((dot, i) => {
+                if (i === bearImageIndex) {
+                    dot.classList.remove('bg-white/45');
+                    dot.classList.add('bg-white', 'scale-110');
+                } else {
+                    dot.classList.remove('bg-white', 'scale-110');
+                    dot.classList.add('bg-white/45');
+                }
+            });
+        }
+
+        function stepBearImage(delta) {
+            setBearImage(bearImageIndex + delta);
+        }
+
+        // Rescue Metadata for Modal (Xavier, Bear & Alana)
         const rescues = {
             xavier: {
                 name: 'Xavier',
                 avatar: 'download.jpg',
                 warning: 'WARNING: Bring cold beer, avoid eye contact, and DO NOT make sudden movements around Xavier.',
+                checks: [
+                    'I have beer stocked in the fridge',
+                    'I own a heavy-duty vacuum for high shedding',
+                    'I promise not to make sudden movements'
+                ],
+                ref: 'Confirmation Ref: #XAVIER-BEER-BRIBE-2026',
                 successText: "Xavier's tentative adoption is confirmed pending a cold beer bribe! Leave a stubby on your front porch, avoid eye contact, and do NOT make sudden movements when he arrives."
+            },
+            bear: {
+                name: 'Bear',
+                avatar: 'bear-1.jpg',
+                warning: 'WARNING: Bear is weird looking as hell, proper fat, and currently wanted by local police sketch artists. Secure all pantry doors.',
+                checks: [
+                    'My couch is structurally reinforced for an absolute unit',
+                    'I have a padlock on the fridge and pantry',
+                    'I accept his weird face and wonky bottom teeth'
+                ],
+                ref: 'Confirmation Ref: #BEAR-FAT-UNIT-2026',
+                successText: "Bear's adoption is tentatively approved! We'll need a forklift and two volunteers to load him onto your trailer. Good luck with the diet."
+            },
+            alana: {
+                name: 'Alana',
+                avatar: 'alana.jpg',
+                warning: 'WARNING: Keep away from concrete mountain lion statues, sudden loud noises, and empty snack cupboards.',
+                checks: [
+                    'I have iced coffee and snacks ready upon arrival',
+                    'My yard contains ZERO concrete cougar statues',
+                    'I have space for a suspiciously giant blue tote bag'
+                ],
+                ref: 'Confirmation Ref: #ALANA-NO-COUGARS-2026',
+                successText: "Alana's adoption is tentatively approved! Hide any fake wildlife statues before she arrives and leave an iced coffee by the door."
             }
         };
 
@@ -526,6 +793,12 @@
             document.getElementById('modal-title').textContent = `Adopt ${data.name}`;
             document.getElementById('modal-avatar').src = data.avatar;
             document.getElementById('success-message').textContent = data.successText;
+            document.getElementById('confirmation-ref').textContent = data.ref;
+            if (data.checks) {
+                document.getElementById('check-1').textContent = data.checks[0];
+                document.getElementById('check-2').textContent = data.checks[1];
+                document.getElementById('check-3').textContent = data.checks[2];
+            }
 
             const warningBox = document.getElementById('modal-warning');
             const warningText = document.getElementById('modal-warning-text');
