@@ -94,7 +94,7 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rspca-green opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rspca-green"></span>
         </span>
-        <span><strong>URGENT APPEAL:</strong> 3 very questionable rescues (Xavier, Bear &amp; Alana) urgently need forever homes in the Gosford / Central Coast area.</span>
+        <span><strong>URGENT APPEAL:</strong> 5 very questionable rescues (Xavier, Bear, Alana, Muzz Dog &amp; Indeh Leh Cehsun) urgently need forever homes in the Gosford / Central Coast area.</span>
     </div>
 
     <!-- Main Navigation Bar -->
@@ -155,19 +155,19 @@
                     Official-Looking Rehoming Portal • Central Coast Branch
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-6 leading-tight">
-                    Every Mate &amp; Weird Dog Deserves a <span class="text-rspca-green underline decoration-wavy decoration-rspca-green/60 underline-offset-8">Loving Home</span>
+                    Every Mate, Weird Dog &amp; Bloke Deserves a <span class="text-rspca-green underline decoration-wavy decoration-rspca-green/60 underline-offset-8">Loving Home</span>
                 </h1>
                 <p class="text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
-                    Help us rehome Xavier (our feral rescue cat), Bear (an aggressively weird-looking fat dog wanted by sketch artists), and Alana (currently losing a fight with a concrete cougar statue).
+                    Help us rehome 5 desperate rescues—from feral beer-loving cats and fat dogs with police sketches to unlicensed boat-steering blokes and close-up soul starers.
                 </p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a href="#adopt-section" class="w-full sm:w-auto px-8 py-4 rounded-full bg-rspca-green hover:bg-rspca-darkGreen text-white font-extrabold text-base shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
                         <i data-lucide="paw-print" class="w-5 h-5"></i>
-                        Meet the Rescues (3)
+                        Meet the Rescues (5)
                     </a>
-                    <button onclick="openModal('bear')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur text-white border border-white/30 font-bold text-base transition-all flex items-center justify-center gap-2">
+                    <button onclick="openModal('muzz')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur text-white border border-white/30 font-bold text-base transition-all flex items-center justify-center gap-2">
                         <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-                        Adopt Bear (If You Dare)
+                        Adopt Muzz Dog
                     </button>
                 </div>
             </div>
@@ -189,9 +189,9 @@
             <div>
                 <h2 class="text-3xl font-black text-rspca-darkBlue tracking-tight flex items-center gap-2">
                     Urgently Seeking a Forever Home
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rspca-lightBlue text-rspca-blue text-sm font-extrabold">3</span>
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rspca-lightBlue text-rspca-blue text-sm font-extrabold">5</span>
                 </h2>
-                <p class="text-slate-600 mt-1">Three very special rescues currently awaiting adoption. Bring cold beer, a forklift, or iced coffee depending on who you pick.</p>
+                <p class="text-slate-600 mt-1">Five very special rescues currently awaiting adoption. Bring cold beer, a forklift, iced coffee, or a fresh pair of trousers depending on who you pick.</p>
             </div>
             <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
                 <i data-lucide="map-pin" class="w-4 h-4 text-rspca-blue"></i>
@@ -202,16 +202,16 @@
         <!-- Interactive Filter Bar -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8" id="filter-container">
             <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-rspca-blue text-white shadow-md">
-                All Rescues (3)
+                All Rescues (5)
             </button>
             <button data-filter="cats" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
                 Cats (1)
             </button>
             <button data-filter="dogs" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
-                Dogs (1)
+                Dogs (2)
             </button>
             <button data-filter="humans" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
-                Mates / Humans (1)
+                Mates / Humans (3)
             </button>
             <button data-filter="urgent" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
                 Urgent
@@ -222,7 +222,7 @@
         </div>
 
         <!-- Adoption Card Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="rescue-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rescue-grid">
             
             <!-- FEATURED PROFILE: Xavier (download.jpg) -->
             <article class="rescue-card card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg flex flex-col" data-tags="all cats urgent high-maintenance">
@@ -504,6 +504,195 @@
                 </div>
             </article>
 
+            <!-- FEATURED PROFILE: Muzz Dog (muzz-1.jpg, muzz-2.png) -->
+            <article class="rescue-card card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg flex flex-col" data-tags="all dogs humans urgent high-maintenance">
+                <!-- Image Carousel Wrapper -->
+                <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-200 group">
+                    <img id="muzz-carousel-img" src="muzz-1.jpg" alt="Muzz Dog posing next to a giant termite mound" class="profile-img w-full h-full object-cover object-top transition-all duration-300" onerror="this.src='https://placehold.co/800x600/0066b3/ffffff?text=Muzz+Dog'">
+
+                    <!-- Carousel Arrows -->
+                    <button type="button" onclick="stepMuzzImage(-1)" aria-label="Previous Muzz Dog photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition-all backdrop-blur-sm shadow-lg">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button type="button" onclick="stepMuzzImage(1)" aria-label="Next Muzz Dog photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition-all backdrop-blur-sm shadow-lg">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Top Status Badges -->
+                    <div class="absolute top-4 left-4 right-4 flex justify-between items-start gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shadow-lg flex items-center gap-1 animate-pulse-slow">
+                                <i data-lucide="flame" class="w-3.5 h-3.5"></i> Urgent Rehome
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-extrabold shadow-lg flex items-center gap-1">
+                                <i data-lucide="anchor" class="w-3.5 h-3.5"></i> No Boat Licence
+                            </span>
+                            <span id="muzz-photo-label" class="px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-extrabold shadow-lg backdrop-blur-sm">
+                                1 / 2 • Termite Mound
+                            </span>
+                        </div>
+                        <button onclick="toggleLike(this)" class="w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-400 hover:text-red-500 shadow-md flex items-center justify-center transition-all transform active:scale-90 shrink-0" aria-label="Save Muzz Dog">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Carousel Dots + Bottom Overlay Gradient -->
+                    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black/65 to-transparent flex items-end justify-between p-5">
+                        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+                            <span class="bg-rspca-green px-2.5 py-1 rounded-md">ID #CC-2026-05</span>
+                            <span class="bg-black/40 backdrop-blur px-2.5 py-1 rounded-md flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3"></i> Central Coast
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="setMuzzImage(0)" class="muzz-dot w-2.5 h-2.5 rounded-full bg-white transition-all" aria-label="Muzz Dog photo 1"></button>
+                            <button type="button" onclick="setMuzzImage(1)" class="muzz-dot w-2.5 h-2.5 rounded-full bg-white/45 transition-all" aria-label="Muzz Dog photo 2"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-4 mb-3">
+                        <div>
+                            <h3 class="text-3xl font-black text-rspca-darkBlue">Muzz Dog</h3>
+                            <p class="text-sm font-bold text-rspca-blue mt-0.5">Termite-Mound Inspector / Unlicensed Tugboat Menace</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-3 py-1 rounded-xl bg-rspca-lightBlue text-rspca-darkBlue text-xs font-bold">
+                                Age: Prehistoric
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Trait Pills -->
+                    <div class="flex flex-wrap gap-2 my-4">
+                        <span class="px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> White Pants Criminal
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="mountain" class="w-3.5 h-3.5"></i> Poses With Dirt
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="anchor" class="w-3.5 h-3.5"></i> Unlicensed Captain
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="smile" class="w-3.5 h-3.5"></i> Dodgy Smirk
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="glasses" class="w-3.5 h-3.5"></i> Moustache Warning
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Built Like an Uncle
+                        </span>
+                    </div>
+
+                    <!-- Bio -->
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                        Honestly lost count of the red flags packed into this one bloke. Caught proudly leaning on a giant termite mound in white dad pants and a tucked-in polo like he's trying to flog you a bush timeshare, then caught gripping a wooden boat wheel with a supervillain smirk and zero licence (slide 2). Built like a retired regional manager nobody invited to the BBQ—must be kept strictly away from dirt piles and watercraft.
+                    </p>
+
+                    <!-- Action Footer -->
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <div class="text-xs text-slate-500">
+                            <span class="block font-bold text-slate-700">Adoption Fee</span>
+                            1x New Pair of Trousers
+                        </div>
+                        <button onclick="openModal('muzz')" class="px-7 py-3.5 rounded-full bg-rspca-blue hover:bg-rspca-darkBlue text-white font-bold text-sm shadow-md hover:shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                            <i data-lucide="paw-print" class="w-4 h-4"></i>
+                            Adopt Muzz Dog
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- FEATURED PROFILE: Indeh Leh Cehsun (indeh.jpg) -->
+            <article class="rescue-card card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg flex flex-col" data-tags="all humans urgent high-maintenance">
+                <!-- Image Wrapper -->
+                <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-200">
+                    <img src="indeh.jpg" alt="Indeh Leh Cehsun staring straight up at the camera with blue eyes" class="profile-img w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/800x600/0066b3/ffffff?text=Indeh+Leh+Cehsun'">
+
+                    <!-- Top Status Badges -->
+                    <div class="absolute top-4 left-4 right-4 flex justify-between items-start gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shadow-lg flex items-center gap-1 animate-pulse-slow">
+                                <i data-lucide="flame" class="w-3.5 h-3.5"></i> Urgent Rehome
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold shadow-lg flex items-center gap-1">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Personal Space: 0cm
+                            </span>
+                        </div>
+                        <button onclick="toggleLike(this)" class="w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-400 hover:text-red-500 shadow-md flex items-center justify-center transition-all transform active:scale-90 shrink-0" aria-label="Save Indeh Leh Cehsun">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Bottom Overlay Gradient -->
+                    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black/60 to-transparent flex items-end p-5">
+                        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+                            <span class="bg-rspca-green px-2.5 py-1 rounded-md">ID #CC-2026-06</span>
+                            <span class="bg-black/40 backdrop-blur px-2.5 py-1 rounded-md flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3"></i> Gosford / Central Coast
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-4 mb-3">
+                        <div>
+                            <h3 class="text-3xl font-black text-rspca-darkBlue">Indeh Leh Cehsun</h3>
+                            <p class="text-sm font-bold text-rspca-blue mt-0.5">Extreme Close-Up Blue-Eyed Menace / Soul Starer</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-3 py-1 rounded-xl bg-rspca-lightBlue text-rspca-darkBlue text-xs font-bold">
+                                Age: Unconfirmed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Trait Pills -->
+                    <div class="flex flex-wrap gap-2 my-4">
+                        <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i> Piercing Blue Stare
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i> Munted 0.5x Angle
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Too Close to Camera
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> No Sudden Movements
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="scan-eye" class="w-3.5 h-3.5"></i> Judges Your Soul
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="heart" class="w-3.5 h-3.5"></i> Good Heart
+                        </span>
+                    </div>
+
+                    <!-- Bio -->
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                        Approach slowly—if you look down and find Indeh Leh Cehsun hovering 2cm from your lens staring straight up into your soul with wide blue eyes, don't make sudden movements. Sports a permanent munted close-up angle and zero concept of personal space, probably judging every choice you've ever made, but deep down she's got a good heart.
+                    </p>
+
+                    <!-- Action Footer -->
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <div class="text-xs text-slate-500">
+                            <span class="block font-bold text-slate-700">Adoption Fee</span>
+                            1x Cold Drink &amp; Step Back
+                        </div>
+                        <button onclick="openModal('indeh')" class="px-7 py-3.5 rounded-full bg-rspca-blue hover:bg-rspca-darkBlue text-white font-bold text-sm shadow-md hover:shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                            <i data-lucide="paw-print" class="w-4 h-4"></i>
+                            Adopt Indeh
+                        </button>
+                    </div>
+                </div>
+            </article>
+
         </div>
 
         <!-- How Adoption Works Banner -->
@@ -698,7 +887,38 @@
             setBearImage(bearImageIndex + delta);
         }
 
-        // Rescue Metadata for Modal (Xavier, Bear & Alana)
+        // Muzz Dog Image Carousel Logic
+        const muzzImages = [
+            { src: 'muzz-1.jpg', label: '1 / 2 • Termite Mound', alt: 'Muzz Dog posing next to a giant termite mound' },
+            { src: 'muzz-2.png', label: '2 / 2 • Unlicensed Captain', alt: 'Muzz Dog grinning menacingly while steering a wooden wheel' }
+        ];
+        let muzzImageIndex = 0;
+
+        function setMuzzImage(index) {
+            muzzImageIndex = (index + muzzImages.length) % muzzImages.length;
+            const img = document.getElementById('muzz-carousel-img');
+            const label = document.getElementById('muzz-photo-label');
+            const item = muzzImages[muzzImageIndex];
+            img.src = item.src;
+            img.alt = item.alt;
+            label.textContent = item.label;
+
+            document.querySelectorAll('.muzz-dot').forEach((dot, i) => {
+                if (i === muzzImageIndex) {
+                    dot.classList.remove('bg-white/45');
+                    dot.classList.add('bg-white', 'scale-110');
+                } else {
+                    dot.classList.remove('bg-white', 'scale-110');
+                    dot.classList.add('bg-white/45');
+                }
+            });
+        }
+
+        function stepMuzzImage(delta) {
+            setMuzzImage(muzzImageIndex + delta);
+        }
+
+        // Rescue Metadata for Modal (Xavier, Bear, Alana, Muzz Dog & Indeh Leh Cehsun)
         const rescues = {
             xavier: {
                 name: 'Xavier',
@@ -735,6 +955,30 @@
                 ],
                 ref: 'Confirmation Ref: #ALANA-NO-COUGARS-2026',
                 successText: "Alana's adoption is tentatively approved! Hide any fake wildlife statues before she arrives and leave an iced coffee by the door."
+            },
+            muzz: {
+                name: 'Muzz Dog',
+                avatar: 'muzz-1.jpg',
+                warning: 'WARNING: Keep strictly away from giant termite mounds, white dad trousers, and anything with a steering wheel.',
+                checks: [
+                    'I have hidden all boat keys and wooden steering wheels',
+                    'There are no termite mounds on my property',
+                    'I am mentally prepared for an uninvited BBQ lecture'
+                ],
+                ref: 'Confirmation Ref: #MUZZ-NO-BOATS-2026',
+                successText: "Muzz Dog's adoption is tentatively approved! Lock up the shed, hide the white trousers, and whatever you do, do NOT let him steer anything."
+            },
+            indeh: {
+                name: 'Indeh Leh Cehsun',
+                avatar: 'indeh.jpg',
+                warning: 'WARNING: Maintain at least 1 metre of personal space or expect an immediate 0.5x blue-eyed soul stare.',
+                checks: [
+                    'I have a cold drink ready as a peace offering',
+                    'I will not make sudden movements or flash cameras',
+                    'I can handle intense eye contact from 2cm away'
+                ],
+                ref: 'Confirmation Ref: #INDEH-TOO-CLOSE-2026',
+                successText: "Indeh Leh Cehsun's adoption is tentatively approved! Leave a cold drink on the table, back away slowly, and try not to blink during the stare."
             }
         };
 
