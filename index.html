@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSPCA | Rehoming Special People & Cheeky Blokes Australia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti for Adoption Success -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rspca: {
+                            blue: '#0066b3',
+                            darkBlue: '#004c87',
+                            lightBlue: '#E6F2FA',
+                            green: '#78be20',
+                            darkGreen: '#5fa012',
+                            orange: '#F37021',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.7s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-in': 'bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.85)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations and transitions */
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(0, 82, 155, 0.18), 0 8px 15px -6px rgba(0, 82, 155, 0.1);
+        }
+        .card-hover:hover .profile-img {
+            transform: scale(1.05);
+        }
+        .profile-img {
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(4px);
+            transition: opacity 0.3s ease;
+        }
+        /* Hide scrollbar for filter bar on small mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-rspca-green selection:text-white">
+
+    <!-- Top Emergency Notice Bar -->
+    <div class="bg-rspca-darkBlue text-white text-xs sm:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+        <span class="inline-flex h-2.5 w-2.5 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rspca-green opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rspca-green"></span>
+        </span>
+        <span><strong>URGENT APPEAL:</strong> Xavier the feral rescue cat urgently needs a quiet forever home in the Gosford / Central Coast area.</span>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Parody RSPCA Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-rspca-blue flex items-center justify-center text-white shadow-md group-hover:bg-rspca-darkBlue transition-colors relative overflow-hidden">
+                        <i data-lucide="paw-print" class="w-7 h-7 transform -rotate-12 group-hover:scale-110 transition-transform"></i>
+                        <div class="absolute bottom-0 right-0 w-4 h-4 bg-rspca-green rounded-tl-lg"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-2xl font-black tracking-tight text-rspca-darkBlue leading-none">RSPCA</span>
+                            <span class="bg-rspca-green text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider">Parody</span>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-500 leading-tight hidden sm:block">Rehoming Special People & Cheeky Blokes Australia</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-semibold text-slate-700">
+                    <a href="#adopt-section" class="hover:text-rspca-blue transition-colors flex items-center gap-1">
+                        <i data-lucide="heart" class="w-4 h-4 text-rspca-green"></i> Adopt
+                    </a>
+                    <a href="javascript:void(0)" onclick="showToast('Fostering Xavier requires heavy leather gloves and a 6-pack.')" class="hover:text-rspca-blue transition-colors">Foster</a>
+                    <a href="javascript:void(0)" onclick="showToast('Urgent Appeal: Xavier is down to his last stubby.')" class="hover:text-rspca-blue transition-colors">Urgent Appeals</a>
+                </nav>
+
+                <!-- CTA & Pulsing Badge -->
+                <div class="flex items-center gap-3">
+                    <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-600 border border-red-200 text-xs font-bold animate-pulse-slow">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> URGENT APPEAL
+                    </span>
+                    <button onclick="showToast('Thank you! Your donation of 1x cold beer for Xavier has been logged.')" class="bg-rspca-green hover:bg-rspca-darkGreen text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                        <span>Donate</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative bg-gradient-to-br from-rspca-darkBlue via-rspca-blue to-[#0088E8] text-white overflow-hidden">
+        <!-- Decorative Paw Prints Background -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <i data-lucide="paw-print" class="w-48 h-48 absolute -top-10 -left-10 transform rotate-12"></i>
+            <i data-lucide="paw-print" class="w-64 h-64 absolute bottom-0 right-10 transform -rotate-12"></i>
+            <i data-lucide="heart" class="w-32 h-32 absolute top-20 right-1/3 transform rotate-6"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="max-w-3xl mx-auto text-center animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs sm:text-sm font-semibold mb-6">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-rspca-green"></i>
+                    Official-Looking Rehoming Portal • Central Coast Branch
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-6 leading-tight">
+                    Give Xavier a Second Chance — <span class="text-rspca-green underline decoration-wavy decoration-rspca-green/60 underline-offset-8">Approach Slowly With Cold Beer</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Help us find a quiet, understanding home for Xavier—our most urgent scared & abused feral rescue cat who tries to fight a lot, sports a permanent munted look, and desperately needs beer.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#adopt-section" class="w-full sm:w-auto px-8 py-4 rounded-full bg-rspca-green hover:bg-rspca-darkGreen text-white font-extrabold text-base shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i data-lucide="cat" class="w-5 h-5"></i>
+                        Meet Xavier
+                    </a>
+                    <button onclick="openModal('xavier')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur text-white border border-white/30 font-bold text-base transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="beer" class="w-5 h-5"></i>
+                        Adopt Xavier Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Curved Wave Divider -->
+        <div class="relative h-12 sm:h-16 -mb-1">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full preserve-3d" preserveAspectRatio="none">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#F8FAFC"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Main Adoption Section -->
+    <main id="adopt-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Section Heading & Stats -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+                <h2 class="text-3xl font-black text-rspca-darkBlue tracking-tight flex items-center gap-2">
+                    Urgently Seeking a Forever Home
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rspca-lightBlue text-rspca-blue text-sm font-extrabold">1</span>
+                </h2>
+                <p class="text-slate-600 mt-1">Only one very special rescue currently awaiting adoption. Approach with extreme caution and a cold stubby.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-rspca-blue"></i>
+                Shelter: <span class="text-slate-800">Gosford / Central Coast, NSW</span>
+            </div>
+        </div>
+
+        <!-- Interactive Filter Bar -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8" id="filter-container">
+            <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-rspca-blue text-white shadow-md">
+                All Rescues (1)
+            </button>
+            <button data-filter="cats" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
+                Cats (1)
+            </button>
+            <button data-filter="urgent" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
+                Urgent
+            </button>
+            <button data-filter="high-maintenance" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-rspca-blue hover:text-rspca-blue">
+                High Maintenance / Beer Required
+            </button>
+        </div>
+
+        <!-- Adoption Card Container (Single Centered Card for Xavier) -->
+        <div class="max-w-2xl mx-auto" id="rescue-grid">
+            
+            <!-- FEATURED PROFILE: Xavier (download.jpg) -->
+            <article class="rescue-card card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg flex flex-col" data-tags="all cats urgent high-maintenance">
+                <!-- Image Wrapper -->
+                <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-200">
+                    <img src="download.jpg" alt="Xavier - Scared & Abused Domestic Long-Haired / Feral Rescue Cat" class="profile-img w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/800x600/0066b3/ffffff?text=Xavier+(Feral+Rescue+Cat)'">
+                    
+                    <!-- Top Status Badges -->
+                    <div class="absolute top-4 left-4 right-4 flex justify-between items-start gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shadow-lg flex items-center gap-1 animate-pulse-slow">
+                                <i data-lucide="flame" class="w-3.5 h-3.5"></i> Urgent Rehome
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold shadow-lg flex items-center gap-1">
+                                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> No Sudden Movements
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-rspca-blue text-white text-xs font-extrabold shadow-lg flex items-center gap-1">
+                                <i data-lucide="beer" class="w-3.5 h-3.5"></i> Needs Beer
+                            </span>
+                        </div>
+                        <button onclick="toggleLike(this)" class="w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-400 hover:text-red-500 shadow-md flex items-center justify-center transition-all transform active:scale-90 shrink-0" aria-label="Save Xavier">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Bottom Overlay Gradient -->
+                    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black/60 to-transparent flex items-end p-5">
+                        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+                            <span class="bg-rspca-green px-2.5 py-1 rounded-md">ID #CC-2026-02</span>
+                            <span class="bg-black/40 backdrop-blur px-2.5 py-1 rounded-md flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3"></i> Gosford / Central Coast
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-4 mb-3">
+                        <div>
+                            <h3 class="text-3xl font-black text-rspca-darkBlue">Xavier</h3>
+                            <p class="text-sm font-bold text-rspca-blue mt-0.5">Scared & Abused Domestic Long-Haired / Feral Rescue Cat</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-3 py-1 rounded-xl bg-rspca-lightBlue text-rspca-darkBlue text-xs font-bold">
+                                Age: Unconfirmed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Trait Pills -->
+                    <div class="flex flex-wrap gap-2 my-4">
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="beer" class="w-3.5 h-3.5"></i> Needs Beer
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> High Shedding
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> No Sudden Movements
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i> Permanent Munted Look
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="swords" class="w-3.5 h-3.5"></i> Tries to Fight a Lot
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 text-xs font-semibold flex items-center gap-1">
+                            <i data-lucide="heart" class="w-3.5 h-3.5"></i> Good Heart
+                        </span>
+                    </div>
+
+                    <!-- Bio -->
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                        He's a scared and abused cat who tries to fight a lot, especially if you move too fast or make eye contact, but deep down he's got a good heart. Sports a permanent munted look.
+                    </p>
+
+                    <!-- Action Footer -->
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <div class="text-xs text-slate-500">
+                            <span class="block font-bold text-slate-700">Adoption Fee</span>
+                            1x Cold Beer (Essential)
+                        </div>
+                        <button onclick="openModal('xavier')" class="px-7 py-3.5 rounded-full bg-rspca-blue hover:bg-rspca-darkBlue text-white font-bold text-sm shadow-md hover:shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                            <i data-lucide="paw-print" class="w-4 h-4"></i>
+                            Adopt Xavier
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- How Adoption Works Banner -->
+        <section class="mt-16 bg-rspca-lightBlue rounded-3xl p-8 sm:p-12 border border-blue-100">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-black text-rspca-darkBlue">How Rehoming Xavier Works</h2>
+                <p class="text-slate-600 mt-2">Our strict 3-step vetting process ensures Xavier ends up somewhere safe, quiet, and stocked with beer.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-rspca-blue text-white flex items-center justify-center mx-auto mb-4 font-black text-lg">1</div>
+                    <h3 class="font-bold text-rspca-darkBlue mb-2">Stock the Fridge</h3>
+                    <p class="text-sm text-slate-600">Make sure you have plenty of cold beer ready before even thinking about applying.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-rspca-green text-white flex items-center justify-center mx-auto mb-4 font-black text-lg">2</div>
+                    <h3 class="font-bold text-rspca-darkBlue mb-2">Buy a Good Vacuum</h3>
+                    <p class="text-sm text-slate-600">Confirm you own a heavy-duty vacuum to cope with Xavier's relentless high shedding.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-rspca-darkBlue text-white flex items-center justify-center mx-auto mb-4 font-black text-lg">3</div>
+                    <h3 class="font-bold text-rspca-darkBlue mb-2">Avoid Eye Contact</h3>
+                    <p class="text-sm text-slate-600">Slide the beer across the floor slowly and back away. No sudden movements!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Adoption Application Modal -->
+    <div id="adoption-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 modal-backdrop" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-bounce-in relative">
+            
+            <!-- Modal Header -->
+            <div class="bg-rspca-blue text-white p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img id="modal-avatar" src="download.jpg" alt="Xavier Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
+                    <div>
+                        <h3 class="font-black text-xl leading-tight" id="modal-title">Adopt Xavier</h3>
+                        <p class="text-xs text-blue-100" id="modal-subtitle">Official Adoption Application</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Form View -->
+            <form id="adoption-form" onsubmit="submitAdoption(event)" class="p-6 sm:p-8 space-y-5">
+                <!-- Bright Amber/Red Warning Banner -->
+                <div id="modal-warning" class="bg-red-50 border-2 border-red-300 text-red-800 text-xs sm:text-sm font-bold px-4 py-3.5 rounded-xl flex items-start gap-2.5 shadow-sm">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+                    <span id="modal-warning-text">WARNING: Bring cold beer, avoid eye contact, and DO NOT make sudden movements around Xavier.</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Your Name</label>
+                        <input type="text" required placeholder="e.g. Sarah" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-rspca-blue focus:ring-2 focus:ring-rspca-lightBlue outline-none transition-all text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Suburb</label>
+                        <input type="text" required placeholder="e.g. Gosford" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-rspca-blue focus:ring-2 focus:ring-rspca-lightBlue outline-none transition-all text-sm">
+                    </div>
+                </div>
+
+                <!-- Funny Checkboxes -->
+                <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-bold text-rspca-darkBlue uppercase tracking-wider mb-2">Mandatory Suitability Checklist:</p>
+                    
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-rspca-green focus:ring-rspca-green border-slate-300">
+                        <span class="text-sm text-slate-700 font-medium">I have beer stocked in the fridge</span>
+                    </label>
+                    
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-rspca-green focus:ring-rspca-green border-slate-300">
+                        <span class="text-sm text-slate-700 font-medium">I own a heavy-duty vacuum for high shedding</span>
+                    </label>
+                    
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-rspca-green focus:ring-rspca-green border-slate-300">
+                        <span class="text-sm text-slate-700 font-medium">I promise not to make sudden movements</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-rspca-green hover:bg-rspca-darkGreen text-white font-extrabold text-base shadow-lg hover:shadow-xl transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    Submit Adoption Application
+                </button>
+            </form>
+
+            <!-- Confirmation View (Hidden by default) -->
+            <div id="adoption-success" class="hidden p-8 text-center">
+                <div class="w-20 h-20 rounded-full bg-green-100 text-rspca-green flex items-center justify-center mx-auto mb-5 animate-bounce">
+                    <i data-lucide="party-popper" class="w-10 h-10"></i>
+                </div>
+                <h4 class="text-2xl font-black text-rspca-darkBlue mb-2">Tentative Adoption Approved!</h4>
+                <p class="text-slate-600 mb-6" id="success-message">
+                    Xavier's tentative adoption is confirmed pending a cold beer bribe! Leave a stubby on your front porch, avoid eye contact, and do NOT make sudden movements when he arrives.
+                </p>
+                <div class="bg-rspca-lightBlue text-rspca-darkBlue text-xs font-bold px-4 py-3 rounded-xl mb-6">
+                    Confirmation Ref: #XAVIER-BEER-BRIBE-2026
+                </div>
+                <button onclick="closeModal()" class="px-8 py-3 rounded-full bg-rspca-blue hover:bg-rspca-darkBlue text-white font-bold text-sm transition-colors">
+                    Back to Shelter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used!) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-6 py-3.5 rounded-full shadow-2xl text-sm font-semibold flex items-center gap-2.5 animate-fade-in-up">
+        <i data-lucide="info" class="w-4 h-4 text-rspca-green"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-rspca-darkBlue text-blue-100 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-blue-800/60">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="paw-print" class="w-6 h-6 text-rspca-green"></i>
+                        <span class="text-xl font-black text-white tracking-tight">RSPCA Parody</span>
+                    </div>
+                    <p class="text-sm text-blue-200 leading-relaxed">
+                        Rehoming Special People & Cheeky Blokes Australia. Dedicated to finding forever couches for mates who really should know better.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">Emergency Rehoming Hotline</h4>
+                    <p class="text-2xl font-black text-rspca-green tracking-wide">0800-REHOME-HIM</p>
+                    <p class="text-xs text-blue-300 mt-1">Available 24/7 (unless the footy is on).</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">Disclaimer</h4>
+                    <p class="text-xs text-blue-200 leading-relaxed">
+                        This is a 100% satirical parody website made purely for a laugh. It is not affiliated with the real RSPCA Australia in any way. No cheeky blokes were harmed in the making of this page.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-blue-300 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <span>&copy; 2026 RSPCA (Rehoming Special People & Cheeky Blokes Australia)</span>
+                <span>Made with ❤️ and questionable humour</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Rescue Metadata for Modal (Only Xavier)
+        const rescues = {
+            xavier: {
+                name: 'Xavier',
+                avatar: 'download.jpg',
+                warning: 'WARNING: Bring cold beer, avoid eye contact, and DO NOT make sudden movements around Xavier.',
+                successText: "Xavier's tentative adoption is confirmed pending a cold beer bribe! Leave a stubby on your front porch, avoid eye contact, and do NOT make sudden movements when he arrives."
+            }
+        };
+
+        // Filter Bar Logic
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const rescueCards = document.querySelectorAll('.rescue-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button styles
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-rspca-blue', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                btn.classList.add('bg-rspca-blue', 'text-white', 'shadow-md');
+
+                const filter = btn.getAttribute('data-filter');
+
+                rescueCards.forEach(card => {
+                    const tags = card.getAttribute('data-tags').split(' ');
+                    if (filter === 'all' || tags.includes(filter)) {
+                        card.style.display = 'flex';
+                        card.classList.add('animate-fade-in-up');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Like Heart Toggle
+        function toggleLike(btn) {
+            const icon = btn.querySelector('svg');
+            if (btn.classList.contains('text-red-500')) {
+                btn.classList.remove('text-red-500');
+                btn.classList.add('text-slate-400');
+                icon.setAttribute('fill', 'none');
+            } else {
+                btn.classList.remove('text-slate-400');
+                btn.classList.add('text-red-500');
+                icon.setAttribute('fill', 'currentColor');
+                showToast('Saved to your shortlist! (No backsies)');
+            }
+        }
+
+        // Modal Logic
+        let currentRescue = 'xavier';
+        const modal = document.getElementById('adoption-modal');
+        const form = document.getElementById('adoption-form');
+        const successView = document.getElementById('adoption-success');
+
+        function openModal(id = 'xavier') {
+            currentRescue = id;
+            const data = rescues[id] || rescues.xavier;
+            document.getElementById('modal-title').textContent = `Adopt ${data.name}`;
+            document.getElementById('modal-avatar').src = data.avatar;
+            document.getElementById('success-message').textContent = data.successText;
+
+            const warningBox = document.getElementById('modal-warning');
+            const warningText = document.getElementById('modal-warning-text');
+            if (data.warning) {
+                warningText.textContent = data.warning;
+                warningBox.classList.remove('hidden');
+            } else {
+                warningBox.classList.add('hidden');
+            }
+            
+            form.classList.remove('hidden');
+            form.reset();
+            successView.classList.add('hidden');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitAdoption(e) {
+            e.preventDefault();
+            form.classList.add('hidden');
+            successView.classList.remove('hidden');
+            
+            // Fire celebratory confetti
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#0072CE', '#6BBF4E', '#00529B', '#F37021']
+            });
+        }
+
+        // Close modal when clicking backdrop
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
